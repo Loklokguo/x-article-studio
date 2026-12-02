@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+PY="$ROOT/.venv/bin/python"
+JIMENG="$(command -v dreamina-canvas || echo "$HOME/.local/bin/dreamina-canvas")"
+CMD="${1:-help}"
+shift || true
+
+case "$CMD" in
+  chrome)
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+      --remote-debugging-port=9222 \
+      --user-data-dir="$HOME/.x-chrome-profile" \
+      "https://x.com/compose/articles" >/dev/null 2>&1 &
+    echo "Started dedicated Chrome on CDP port 9222 (~/.x-chrome-profile)."
+    ;;
+  new)
+    SLUG="${1:?Usage: ./xpub new <slug> [title]}"
+    TITLE="${2:-$SLUG}"
+    TODAY="$(date +%Y-%m-%d)"
+    DIR="$ROOT/articles/${TODAY}-${SLUG}"
+    mkdir -p "$DIR/assets"
+    sed -e "s/文章标题/$TITLE/g" -e "s/2026-12-02/$TODAY/g" \
+      "$ROOT/templates/article_template.md" > "$DIR/index.md"
+    cp "$ROOT/templates/image_plan_template.json" "$DIR/image_plan.json"
+    echo "Created: $DIR/index.md"
+    ;;
+  check)
+    exec "$PY" "$ROOT/pipeline.py" check "$@"
+    ;;
+  preview)
+    exec "$PY" "$ROOT/pipeline.py" preview "$@"
+    ;;
+  img)
+    exec "$PY" "$ROOT/gen_x_images.py" "$@"
+    ;;
+  batch-img)
+    exec "$PY" "$ROOT/pipeline.py" batch-img "$@"
+    ;;
+  push)
+    exec "$PY" "$ROOT/push_x_draft.py" "$@"
+    ;;
+  ship)
+    exec "$PY" "$ROOT/pipeline.py" ship "$@"
+    ;;
+  agent)
+    exec "$PY" "$ROOT/agent_api.py" "$@"
+    ;;
+  credits)
+    exec "$JIMENG" auth account --format json
+    ;;
+  *)
+    cat <<'USAGE'
+x-article-studio CLI:
+  ./xpub chrome                         Launch dedicated Chrome (port 9222)
+  ./xpub new <slug> "Title"             Create a new article directory from template
+  ./xpub img --preset ... --prompt ...  Generate styled image via Jimeng Canvas CLI
+  ./xpub batch-img <image_plan.json>    Batch generate images from image_plan.json
+  ./xpub check <articles/.../index.md>  Validate Markdown formatting & media paths
+  ./xpub preview <articles/.../index.md>Generate & open local X Articles HTML preview
+  ./xpub push <articles/.../index.md>   Push Markdown article to X Articles Drafts
+  ./xpub ship <articles/.../index.md>   Run batch-img -> check -> push end-to-end
+  ./xpub agent <action>                 Strict JSON CLI for AI Agents
+  ./xpub credits                        Check Jimeng CLI account & credits
+USAGE
+    ;;
+esac

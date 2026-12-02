@@ -1,0 +1,19 @@
+{
+  "style": "dark_editorial",
+  "items": [
+    {
+      "slot": "cover",
+      "preset": "article_cover",
+      "title": "封面图-节点标题",
+      "prompt": "在这里填写提炼后的封面画面描述（会自动叠加 config/x_visual_style.yaml 中的账号风格词）",
+      "out": "./assets/cover.png"
+    },
+    {
+      "slot": "fig-01",
+      "preset": "article_inline",
+      "title": "配图01-节点标题",
+      "prompt": "在这里填写第一节配图的核心画面描述",
+      "out": "./assets/fig-01.png"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.build/
+.env
+.env.local
+.x-browser-profile/
+.x-chrome-profile/
+config/x_visual_style.yaml
+articles/
+tweets/
+.DS_Store
+*.log

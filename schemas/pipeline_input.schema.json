@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.x-article-studio/schemas/pipeline_input.schema.json",
+  "title": "X Article Studio AI Pipeline Input",
+  "type": "object",
+  "description": "输入给 `./xpub agent run-pipeline` 或 Python SDK `run_full_pipeline(spec)` 的完整 JSON 规格。",
+  "properties": {
+    "markdown_path": {
+      "type": "string",
+      "description": "可选：复用已有 Markdown 文章路径；若省略则须提供 slug、title、markdown。"
+    },
+    "image_plan_path": {
+      "type": "string",
+      "description": "可选：配合 markdown_path 指定配图计划 JSON 路径，默认读取同级 image_plan.json。"
+    },
+    "slug": {
+      "type": "string",
+      "description": "新建文章的英文短名（如 ai-workflow-2026）。"
+    },
+    "title": {
+      "type": "string",
+      "description": "文章标题（自动填入 X Articles 独立标题栏）。"
+    },
+    "markdown": {
+      "type": "string",
+      "description": "文章 Markdown 正文（H2/H3、加粗、引用、列表、链接、相对路径配图）。"
+    },
+    "cover": {
+      "type": "string",
+      "default": "./assets/cover.png"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "style": {
+      "type": "string",
+      "enum": ["dark_editorial", "clean_editorial", "cinematic_photo"],
+      "default": "dark_editorial"
+    },
+    "image_plan": {
+      "type": "array",
+      "description": "需要通过即梦画布 CLI 生成的封面与正文配图清单。",
+      "items": {
+        "type": "object",
+        "required": ["slot", "preset", "prompt", "out"],
+        "properties": {
+          "slot": { "type": "string" },
+          "preset": {
+            "type": "string",
+            "enum": ["article_cover", "article_inline", "tweet_wide", "tweet_square"]
+          },
+          "style": {
+            "type": "string",
+            "enum": ["dark_editorial", "clean_editorial", "cinematic_photo"]
+          },
+          "title": { "type": "string" },
+          "prompt": { "type": "string" },
+          "out": { "type": "string" }
+        }
+      }
+    },
+    "push_draft": {
+      "type": "boolean",
+      "default": true,
+      "description": "是否推送到 X Articles 草稿箱（绝不自动发布）。"
+    },
+    "build_preview": {
+      "type": "boolean",
+      "default": true
+    },
+    "force_images": {
+      "type": "boolean",
+      "default": false,
+      "description": "是否强制重生成已存在的本地图片；默认 false 实现幂等跳过。"
+    },
+    "dry_run": {
+      "type": "boolean",
+      "default": false,
+      "description": "预演模式：不消耗即梦积分、不向 X 写入草稿。"
+    },
+    "cdp_url": {
+      "type": "string",
+      "default": "http://127.0.0.1:9222"
+    }
+  }
+}

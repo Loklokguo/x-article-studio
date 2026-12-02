@@ -1,0 +1,64 @@
+{
+  "name": "x-article-studio",
+  "version": "0.2.0",
+  "entrypoint": "./xpub agent",
+  "python_sdk": "x_article_studio.sdk",
+  "safety_policy": {
+    "draft_only": true,
+    "never_auto_publish": true,
+    "stdout_format": "strict_json"
+  },
+  "tools": [
+    {
+      "name": "x_studio_health",
+      "cli": "./xpub agent health",
+      "description": "Check whether Chrome CDP (port 9222) and Jimeng Canvas CLI (dreamina-canvas) are authenticated and ready before running the pipeline.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "cdp_url": { "type": "string", "default": "http://127.0.0.1:9222" }
+        }
+      }
+    },
+    {
+      "name": "x_studio_schema",
+      "cli": "./xpub agent schema",
+      "description": "Discover available visual styles, aspect-ratio presets, Jimeng model, and canvas URL.",
+      "parameters": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "x_studio_run_pipeline",
+      "cli": "./xpub agent run-pipeline --payload-file <spec.json>",
+      "description": "Execute the full idempotent workflow: create article directory -> generate styled images via Jimeng Canvas CLI -> validate Markdown -> build local preview -> push to X Articles Drafts (draft-only).",
+      "input_schema_ref": "./pipeline_input.schema.json"
+    },
+    {
+      "name": "x_studio_generate_images",
+      "cli": "./xpub agent generate-images <image_plan.json>",
+      "description": "Generate article cover (5:2 cropped from 21:9), inline illustrations (16:9), or tweet images (16:9 / 1:1) using Jimeng Canvas CLI.",
+      "parameters": {
+        "type": "object",
+        "required": ["plan"],
+        "properties": {
+          "plan": { "type": "string" },
+          "force": { "type": "boolean", "default": false },
+          "dry_run": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    {
+      "name": "x_studio_push_draft",
+      "cli": "./xpub agent push-draft <articles/.../index.md>",
+      "description": "Validate and push a local Markdown article with cover and inline images into X Articles Drafts via Chrome CDP (never publishes).",
+      "parameters": {
+        "type": "object",
+        "required": ["article"],
+        "properties": {
+          "article": { "type": "string" },
+          "cdp_url": { "type": "string", "default": "http://127.0.0.1:9222" },
+          "dry_run": { "type": "boolean", "default": false }
+        }
+      }
+    }
+  ]
+}

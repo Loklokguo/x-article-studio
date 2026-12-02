@@ -1,0 +1,33 @@
+jimeng:
+  bin: "dreamina-canvas"
+  project_id: "YOUR_JIMENG_CANVAS_PROJECT_ID"
+  canvas_url: "https://jimeng.jianying.com/ai-tool/ai-canvas/YOUR_JIMENG_CANVAS_PROJECT_ID"
+  model: "seedream_5.5"
+  resolution: "2K"
+
+default_style: "dark_editorial"
+
+styles:
+  dark_editorial:
+    name: "暗黑极简科技社论风"
+    suffix: "，深炭黑与午夜蓝高级暗调背景，克制的冷白与科技蓝点缀光影，极简几何构图，主体居中留白，画面干净无任何文字、无水印"
+  clean_editorial:
+    name: "米白轻盈深度社论插画风"
+    suffix: "，高级暖米白纸感底色，深墨绿与暖琥珀点缀，现代极简社论插画，画面干净无任何文字、无水印"
+  cinematic_photo:
+    name: "电影质感实拍纪实风"
+    suffix: "，35mm电影胶片质感，自然侧逆光与柔和景深，克制高级莫兰迪色温，纪实商业摄影构图，画面干净无任何文字、无水印"
+
+presets:
+  article_cover:
+    ratio: "21:9"
+    crop_to_5_2: true
+  article_inline:
+    ratio: "16:9"
+    crop_to_5_2: false
+  tweet_wide:
+    ratio: "16:9"
+    crop_to_5_2: false
+  tweet_square:
+    ratio: "1:1"
+    crop_to_5_2: false
